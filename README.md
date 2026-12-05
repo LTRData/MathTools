@@ -138,3 +138,7 @@ packages from a pinned revision into a local feed, builds all netexpr targets,
 and runs the review on Linux and Windows. For local dependency changes, see the
 [netexpr migration notes](docs/netexpr-migration.md) and Library's
 [local package workflow](https://github.com/LTRData/Library/blob/master/docs/local-package-workflow.md).
+
+## License
+
+Original source code and documentation by LTR Data are licensed under the [MIT License](LICENSE). Existing copyright notices remain applicable. Third-party code, assets, binaries and dependencies are not relicensed by this grant and retain their own terms.
