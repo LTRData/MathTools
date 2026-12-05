@@ -4,6 +4,8 @@ Small .NET command-line utilities from LTR Data for evaluating mathematical
 expressions, converting coordinates, appending check digits, and converting
 Base64 data.
 
+Development guidance: [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md), [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Projects
 
 | Project | Purpose | Declared target frameworks |
