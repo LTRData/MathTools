@@ -10,10 +10,10 @@ Development guidance: [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTIN
 
 | Project | Purpose | Declared target frameworks |
 | --- | --- | --- |
-| [netexpr](netexpr) | Evaluate a mathematical expression, prompting for values of any variables. | .NET 8/9/10; .NET Framework 3.5 and 4.0 |
-| [coordtool](coordtool) | Convert coordinates between WGS84, RT90, SWEREF99, and Maidenhead representations; display distance and bearing information relative to the first position. | .NET 8/9/10; .NET Framework 3.5 and 4.0 |
-| [luhn](luhn) | Append a Luhn check digit to input lines, with an optional PlusGirot counted OCR mode. | .NET 8/9/10; .NET Framework 3.5 and 4.0 |
-| [base64](base64) | Encode bytes or UTF-8 command-line strings as Base64, or decode Base64 to bytes. | .NET 8/9/10; .NET Framework 2.0 and 4.0 |
+| [netexpr](netexpr) | Evaluate a mathematical expression, prompting for values of any variables. | .NET 10/11; .NET Framework 3.5 and 4.0 |
+| [coordtool](coordtool) | Convert coordinates between WGS84, RT90, SWEREF99, and Maidenhead representations; display distance and bearing information relative to the first position. | .NET 10/11; .NET Framework 3.5 and 4.0 |
+| [luhn](luhn) | Append a Luhn check digit to input lines, with an optional PlusGirot counted OCR mode. | .NET 10/11; .NET Framework 3.5 and 4.0 |
+| [base64](base64) | Encode bytes or UTF-8 command-line strings as Base64, or decode Base64 to bytes. | .NET 10/11; .NET Framework 2.0 and 4.0 |
 | [netexpr.Review](netexpr.Review) | Developer checks for expression syntax, variables, diagnostics, culture handling, and numeric exit codes. | .NET 10 |
 
 The GraphViewer desktop application has moved to
@@ -21,7 +21,7 @@ The GraphViewer desktop application has moved to
 
 ## Build and run
 
-Use a .NET 10 SDK for the current .NET 10 targets. Build the individual tool you
+Use a .NET 11 SDK for the current target list. Build the individual tool you
 need, for example:
 
 ```sh
@@ -135,9 +135,12 @@ The review calls the real command-line entry point with redirected streams and
 checks 13 scenarios under Swedish culture. It returns zero when the checks pass,
 independently of netexpr's numeric-result exit convention.
 
-The [package review workflow](.github/workflows/netexpr-review.yml) builds Library
-packages from a pinned revision into a local feed, builds all netexpr targets,
-and runs the review on Linux and Windows. For local dependency changes, see the
+The [package review workflow](.github/workflows/netexpr-review.yml) is configured to
+build Library packages from a pinned revision into a local feed, build all netexpr
+targets, and run the review on Linux and Windows. It currently installs only a
+.NET 10 SDK, which cannot build the declared `net11.0` target; the workflow needs
+a toolchain update before it can validate all current targets.
+For local dependency changes, see the
 [netexpr migration notes](docs/netexpr-migration.md) and Library's
 [local package workflow](https://github.com/LTRData/Library/blob/master/docs/local-package-workflow.md).
 
